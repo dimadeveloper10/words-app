@@ -6,6 +6,7 @@ import { RequireAuth } from './features/auth/components/RequireAuth';
 import { AppLayout } from './components/AppLayout';
 import { CatalogLoader } from './components/CatalogLoader';
 import { CompileWordPage } from './features/exercises/CompileWordPage';
+import { SelectTranslationPage } from './features/exercises/SelectTranslationPage';
 import { HomePage } from './features/home/HomePage';
 import { LessonPage } from './features/lessons/LessonPage';
 import { LessonsPage } from './features/lessons/LessonsPage';
@@ -34,6 +35,10 @@ export const router = createBrowserRouter([
           {
             path: '/lessons/:lessonId/compile-word',
             element: <CompileWordPage />,
+          },
+          {
+            path: '/lessons/:lessonId/select-translation',
+            element: <SelectTranslationPage />,
           },
         ],
       },

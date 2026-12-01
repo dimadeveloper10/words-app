@@ -1,0 +1,38 @@
+.word-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  width: 100%;
+}
+.word-options__option {
+  min-height: 64px;
+  margin: 0;
+  border: 2px solid var(--color-border-input);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: var(--font-size-3xl);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.word-options__option:not(:disabled):hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+.word-options__option:disabled {
+  cursor: default;
+}
+.word-options__option:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.word-options__option--correct {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+.word-options__option--wrong {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}

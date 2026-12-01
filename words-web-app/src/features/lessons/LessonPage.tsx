@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { PageHeader } from '../../components/PageHeader';
 import { useLessonPoints } from '../word-answers/useWordAnswers';
 import { CompileWordCard } from '../exercises/components/CompileWordCard';
+import { SelectTranslationCard } from '../exercises/components/SelectTranslationCard';
 import { formatLessonTitle } from './formatLessonTitle';
 import { LessonWordsCard } from './components/LessonWordsCard';
 import { useLesson } from './useLessons';
@@ -45,6 +46,9 @@ export function LessonPage(): JSX.Element {
         </li>
         <li>
           <CompileWordCard lessonId={lesson.id} />
+        </li>
+        <li>
+          <SelectTranslationCard lessonId={lesson.id} />
         </li>
       </ul>
     </main>
