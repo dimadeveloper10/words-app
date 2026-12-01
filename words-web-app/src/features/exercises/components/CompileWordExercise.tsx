@@ -12,8 +12,10 @@ import { useCompileWordExercise } from '../useCompileWordExercise';
 import { useInputMode } from '../useInputMode';
 import { useSaveWordAnswers } from '../useSaveWordAnswers';
 import { CompileWordFeedback } from './CompileWordFeedback';
+import { ExerciseFooter } from './ExerciseFooter';
 import { ExerciseHeader } from './ExerciseHeader';
 import { FinishExerciseDialog } from './FinishExerciseDialog';
+import { InputModeToggle } from './InputModeToggle';
 import { LetterPicker } from './LetterPicker';
 import './CompileWordExercise.css';
 
@@ -25,33 +27,6 @@ interface CompileWordExerciseProps {
 const TITLE_ID = 'compile-word-title';
 const PROMPT_ID = 'compile-word-prompt';
 const ANSWER_ID = 'compile-word-answer';
-
-const iconProps = {
-  'aria-hidden': true,
-  viewBox: '0 0 24 24',
-  width: 22,
-  height: 22,
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 2,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-} as const;
-
-const keyboardIcon = (
-  <svg {...iconProps}>
-    <rect x="2" y="5" width="20" height="14" rx="2" />
-    <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M10 13h4M8 16h8" />
-  </svg>
-);
-
-const lettersIcon = (
-  <svg {...iconProps}>
-    <rect x="2" y="7" width="9" height="10" rx="2" />
-    <rect x="13" y="7" width="9" height="10" rx="2" />
-    <path d="m4.5 15 2-6 2 6M5.2 13h2.6M15.5 9v6h1.8a1.5 1.5 0 0 0 0-3h-1.8m0 0h1.5a1.5 1.5 0 0 0 0-3h-1.5" />
-  </svg>
-);
 
 export function CompileWordExercise({
   lessonId,
@@ -115,16 +90,11 @@ export function CompileWordExercise({
         confirmClose={answers.length > 0}
         onConfirmClose={() => saveAnswers(answers)}
         actions={
-          <button
-            type="button"
-            className="icon-button"
-            aria-label="Pick letters instead of typing"
-            aria-pressed={isLetters}
+          <InputModeToggle
+            isLetters={isLetters}
             disabled={answer.length > 0 || status !== 'typing'}
-            onClick={handleToggleInputMode}
-          >
-            {isLetters ? lettersIcon : keyboardIcon}
-          </button>
+            onToggle={handleToggleInputMode}
+          />
         }
       />
       <form className="compile-word-exercise__body" onSubmit={handleSubmit}>
@@ -163,20 +133,7 @@ export function CompileWordExercise({
           onComplete={submitAnswer}
         />
       )}
-      {showFooter && (
-        <div className="compile-word-exercise__footer">
-          <div className="compile-word-exercise__footer-inner">
-            <button
-              type="button"
-              className="button button--primary compile-word-exercise__continue"
-              autoFocus
-              onClick={() => setFinishOpen(true)}
-            >
-              Continue
-            </button>
-          </div>
-        </div>
-      )}
+      {showFooter && <ExerciseFooter onContinue={() => setFinishOpen(true)} />}
       <FinishExerciseDialog
         open={finishOpen}
         correctCount={correctCount}
