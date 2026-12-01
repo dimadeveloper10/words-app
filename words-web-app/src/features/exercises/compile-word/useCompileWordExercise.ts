@@ -1,18 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { speakWord, stopSpeaking } from '../words/speakWord';
-import type { Word } from '../words/words.types';
-import type { PendingWordAnswer } from '../word-answers/word-answer.types';
-import { EXERCISE_TYPES } from '../word-answers/word-answers.api';
-import type { AnswerStatus } from './useCompileWordExercise';
+import { speakWord, stopSpeaking } from '../../words/speakWord';
+import type { Word } from '../../words/words.types';
+import type { PendingWordAnswer } from '../../word-answers/word-answer.types';
+import { EXERCISE_TYPES } from '../../word-answers/word-answers.api';
 import {
+  type AnswerStatus,
   createPendingAnswer,
   pickRandom,
   useAnswerTimer,
   useAutoAdvance,
-} from './exerciseRound';
+} from '../exerciseRound';
 
 const NEXT_WORD_DELAY_MS = 1500;
-const SPEAK_DELAY_MS = 1000;
 
 type AnswerInput = {
   answer: string;
@@ -35,7 +34,7 @@ type AnswerLog = {
   clear: () => void;
 };
 
-export type CompileWordAudioExerciseState = {
+export type CompileWordExerciseState = {
   word: Word;
   step: number;
   answer: string;
@@ -44,7 +43,6 @@ export type CompileWordAudioExerciseState = {
   correctCount: number;
   changeAnswer: (value: string) => void;
   submitAnswer: (value?: string) => void;
-  playWord: () => void;
   playAgain: () => void;
 };
 
@@ -75,13 +73,6 @@ function useAnswerInput(step: number, status: AnswerStatus): AnswerInput {
   return { answer, changeAnswer, getStartedAt, reset };
 }
 
-function useSpeakOnStep(text: string, step: number): void {
-  useEffect(() => {
-    const timer = setTimeout(() => speakWord(text), SPEAK_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [text, step]);
-}
-
 function useRound(words: Word[]): Round {
   const [word, setWord] = useState(() => pickRandom(words));
   const [step, setStep] = useState(0);
@@ -96,7 +87,6 @@ function useRound(words: Word[]): Round {
   }, [words, reset]);
 
   useAutoAdvance(status === 'correct', nextWord, NEXT_WORD_DELAY_MS);
-  useSpeakOnStep(word.word, step);
 
   function markAnswered(isCorrect: boolean): void {
     setStatus(isCorrect ? 'correct' : 'wrong');
@@ -124,7 +114,7 @@ function useAnswerLog(round: Round, lessonId: string): AnswerLog {
     const pending = createPendingAnswer({
       wordId: word.id,
       lessonId,
-      exerciseType: EXERCISE_TYPES.compileWordAudio,
+      exerciseType: EXERCISE_TYPES.compileWord,
       startedAt: round.getStartedAt(),
       isCorrect,
     });
@@ -138,10 +128,10 @@ function useAnswerLog(round: Round, lessonId: string): AnswerLog {
   return { answers, submitAnswer, clear: () => setAnswers([]) };
 }
 
-export function useCompileWordAudioExercise(
+export function useCompileWordExercise(
   words: Word[],
   lessonId: string,
-): CompileWordAudioExerciseState {
+): CompileWordExerciseState {
   const round = useRound(words);
   const log = useAnswerLog(round, lessonId);
 
@@ -161,7 +151,6 @@ export function useCompileWordAudioExercise(
     correctCount: log.answers.filter((a) => a.isCorrect).length,
     changeAnswer: round.changeAnswer,
     submitAnswer: log.submitAnswer,
-    playWord: () => speakWord(round.word.word),
     playAgain,
   };
 }

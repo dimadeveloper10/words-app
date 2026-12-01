@@ -6,32 +6,33 @@ import {
   useState,
 } from 'react';
 import { useGoBack } from '../../../components/useGoBack';
+import { canSpeak } from '../../words/speakWord';
 import { formatTranslation } from '../../words/formatTranslation';
 import type { Word } from '../../words/words.types';
-import { useCompileWordExercise } from '../useCompileWordExercise';
+import { useCompileWordAudioExercise } from './useCompileWordAudioExercise';
 import { useInputMode } from '../useInputMode';
 import { useSaveWordAnswers } from '../useSaveWordAnswers';
-import { CompileWordFeedback } from './CompileWordFeedback';
-import { ExerciseFooter } from './ExerciseFooter';
-import { ExerciseHeader } from './ExerciseHeader';
-import { FinishExerciseDialog } from './FinishExerciseDialog';
-import { InputModeToggle } from './InputModeToggle';
-import { LetterPicker } from './LetterPicker';
-import './CompileWordExercise.css';
+import { CompileWordFeedback } from '../shared/CompileWordFeedback';
+import { ExerciseFooter } from '../shared/ExerciseFooter';
+import { ExerciseHeader } from '../shared/ExerciseHeader';
+import { FinishExerciseDialog } from '../shared/FinishExerciseDialog';
+import { InputModeToggle } from '../shared/InputModeToggle';
+import { LetterPicker } from '../shared/LetterPicker';
+import { PlayWordButton } from './PlayWordButton';
+import './CompileWordAudioExercise.css';
 
-interface CompileWordExerciseProps {
+interface CompileWordAudioExerciseProps {
   lessonId: string;
   words: Word[];
 }
 
-const TITLE_ID = 'compile-word-title';
-const PROMPT_ID = 'compile-word-prompt';
-const ANSWER_ID = 'compile-word-answer';
+const TITLE_ID = 'compile-word-audio-title';
+const ANSWER_ID = 'compile-word-audio-answer';
 
-export function CompileWordExercise({
+export function CompileWordAudioExercise({
   lessonId,
   words,
-}: CompileWordExerciseProps): JSX.Element {
+}: CompileWordAudioExerciseProps): JSX.Element {
   const lessonPath = `/lessons/${lessonId}`;
   const goBack = useGoBack();
   const {
@@ -43,8 +44,9 @@ export function CompileWordExercise({
     correctCount,
     changeAnswer,
     submitAnswer,
+    playWord,
     playAgain,
-  } = useCompileWordExercise(words, lessonId);
+  } = useCompileWordAudioExercise(words, lessonId);
   const saveAnswers = useSaveWordAnswers();
   const { isLetters, toggleInputMode } = useInputMode();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -52,11 +54,22 @@ export function CompileWordExercise({
   const showPicker = isLetters && status === 'typing';
   const showFooter = status === 'wrong';
 
+  function focusInput(): void {
+    if (!isLetters) {
+      inputRef.current?.focus();
+    }
+  }
+
   function handleToggleInputMode(): void {
     toggleInputMode();
     if (isLetters) {
       inputRef.current?.focus();
     }
+  }
+
+  function handlePlay(): void {
+    playWord();
+    focusInput();
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>): void {
@@ -68,9 +81,7 @@ export function CompileWordExercise({
     saveAnswers(answers);
     setFinishOpen(false);
     playAgain();
-    if (!isLetters) {
-      inputRef.current?.focus();
-    }
+    focusInput();
   }
 
   function handleFinish(event: MouseEvent<HTMLAnchorElement>): void {
@@ -97,14 +108,26 @@ export function CompileWordExercise({
           />
         }
       />
-      <form className="compile-word-exercise__body" onSubmit={handleSubmit}>
-        <p id={PROMPT_ID} className="compile-word-exercise__translation">
-          {formatTranslation(word)}
-        </p>
+      <form
+        className="compile-word-audio-exercise__body"
+        onSubmit={handleSubmit}
+      >
+        {status === 'correct' ? (
+          <p className="compile-word-audio-exercise__translation">
+            {formatTranslation(word)}
+          </p>
+        ) : (
+          <PlayWordButton onPlay={handlePlay} />
+        )}
+        {!canSpeak && (
+          <p className="compile-word-audio-exercise__note">
+            Speech is not supported in this browser.
+          </p>
+        )}
         <input
           ref={inputRef}
-          className={`compile-word-exercise__input compile-word-exercise__input--${status}`}
-          aria-labelledby={PROMPT_ID}
+          className={`compile-word-audio-exercise__input compile-word-audio-exercise__input--${status}`}
+          aria-label="Type the word you hear"
           aria-invalid={status === 'wrong'}
           aria-describedby={status === 'wrong' ? ANSWER_ID : undefined}
           value={answer}
@@ -148,9 +171,9 @@ export function CompileWordExercise({
 function pageClassName(showPicker: boolean, showFooter: boolean): string {
   return [
     'page',
-    'compile-word-exercise',
-    showPicker && 'compile-word-exercise--with-picker',
-    showFooter && 'compile-word-exercise--with-footer',
+    'compile-word-audio-exercise',
+    showPicker && 'compile-word-audio-exercise--with-picker',
+    showFooter && 'compile-word-audio-exercise--with-footer',
   ]
     .filter(Boolean)
     .join(' ');

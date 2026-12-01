@@ -3,6 +3,8 @@ import type { PendingWordAnswer } from '../word-answers/word-answer.types';
 
 const START_DELAY_MS = 2000;
 
+export type AnswerStatus = 'typing' | 'correct' | 'wrong';
+
 export function pickRandom<T>(items: readonly T[]): T {
   return items[Math.floor(Math.random() * items.length)];
 }

@@ -1,8 +1,8 @@
 import type { JSX } from 'react';
 import { useParams } from 'react-router-dom';
-import { PageHeader } from '../../components/PageHeader';
-import { useLessonWords } from '../words/useWords';
-import { CompileWordAudioExercise } from './components/CompileWordAudioExercise';
+import { PageHeader } from '../../../components/PageHeader';
+import { useLessonWords } from '../../words/useWords';
+import { CompileWordAudioExercise } from './CompileWordAudioExercise';
 
 export function CompileWordAudioPage(): JSX.Element {
   const { lessonId = '' } = useParams();

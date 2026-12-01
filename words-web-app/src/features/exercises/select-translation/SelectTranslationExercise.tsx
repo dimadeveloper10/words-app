@@ -5,10 +5,10 @@ import type { Word } from '../../words/words.types';
 import {
   type SelectStatus,
   useSelectTranslationExercise,
-} from '../useSelectTranslationExercise';
+} from './useSelectTranslationExercise';
 import { useSaveWordAnswers } from '../useSaveWordAnswers';
-import { ExerciseHeader } from './ExerciseHeader';
-import { FinishExerciseDialog } from './FinishExerciseDialog';
+import { ExerciseHeader } from '../shared/ExerciseHeader';
+import { FinishExerciseDialog } from '../shared/FinishExerciseDialog';
 import { WordOptions } from './WordOptions';
 import './SelectTranslationExercise.css';
 

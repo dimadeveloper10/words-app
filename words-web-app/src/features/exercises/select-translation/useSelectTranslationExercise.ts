@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
-import { speakWord, stopSpeaking } from '../words/speakWord';
-import type { Word } from '../words/words.types';
-import type { PendingWordAnswer } from '../word-answers/word-answer.types';
-import { EXERCISE_TYPES } from '../word-answers/word-answers.api';
+import { speakWord, stopSpeaking } from '../../words/speakWord';
+import type { Word } from '../../words/words.types';
+import type { PendingWordAnswer } from '../../word-answers/word-answer.types';
+import { EXERCISE_TYPES } from '../../word-answers/word-answers.api';
 import {
   createPendingAnswer,
   pickRandom,
   shuffle,
   useAnswerTimer,
   useAutoAdvance,
-} from './exerciseRound';
+} from '../exerciseRound';
 
 const OPTION_COUNT = 4;
 const NEXT_WORD_DELAY_MS = 1000;

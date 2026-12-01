@@ -1,8 +1,8 @@
 import type { JSX } from 'react';
 import { useParams } from 'react-router-dom';
-import { PageHeader } from '../../components/PageHeader';
-import { useLessonWords } from '../words/useWords';
-import { SelectTranslationExercise } from './components/SelectTranslationExercise';
+import { PageHeader } from '../../../components/PageHeader';
+import { useLessonWords } from '../../words/useWords';
+import { SelectTranslationExercise } from './SelectTranslationExercise';
 
 export function SelectTranslationPage(): JSX.Element {
   const { lessonId = '' } = useParams();

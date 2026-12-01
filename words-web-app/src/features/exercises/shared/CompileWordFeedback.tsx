@@ -1,5 +1,5 @@
 import type { JSX } from 'react';
-import type { AnswerStatus } from '../useCompileWordExercise';
+import type { AnswerStatus } from '../exerciseRound';
 import './CompileWordFeedback.css';
 
 interface CompileWordFeedbackProps {
