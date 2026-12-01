@@ -5,6 +5,7 @@ import type { WordAnswerDto, SaveWordAnswersResult } from './word-answer.types';
 export const EXERCISE_TYPES = {
   compileWord: 'compile_word',
   selectTranslation: 'select_translation',
+  compileWordAudio: 'compile_word_audio',
 } as const;
 
 export type ExerciseType = (typeof EXERCISE_TYPES)[keyof typeof EXERCISE_TYPES];

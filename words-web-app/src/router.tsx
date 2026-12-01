@@ -5,6 +5,7 @@ import { RegisterPage } from './features/auth/RegisterPage';
 import { RequireAuth } from './features/auth/components/RequireAuth';
 import { AppLayout } from './components/AppLayout';
 import { CatalogLoader } from './components/CatalogLoader';
+import { CompileWordAudioPage } from './features/exercises/CompileWordAudioPage';
 import { CompileWordPage } from './features/exercises/CompileWordPage';
 import { SelectTranslationPage } from './features/exercises/SelectTranslationPage';
 import { HomePage } from './features/home/HomePage';
@@ -35,6 +36,10 @@ export const router = createBrowserRouter([
           {
             path: '/lessons/:lessonId/compile-word',
             element: <CompileWordPage />,
+          },
+          {
+            path: '/lessons/:lessonId/compile-word-audio',
+            element: <CompileWordAudioPage />,
           },
           {
             path: '/lessons/:lessonId/select-translation',

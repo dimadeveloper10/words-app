@@ -2,6 +2,7 @@ import type { JSX } from 'react';
 import { useParams } from 'react-router-dom';
 import { PageHeader } from '../../components/PageHeader';
 import { useLessonPoints } from '../word-answers/useWordAnswers';
+import { CompileWordAudioCard } from '../exercises/components/CompileWordAudioCard';
 import { CompileWordCard } from '../exercises/components/CompileWordCard';
 import { SelectTranslationCard } from '../exercises/components/SelectTranslationCard';
 import { formatLessonTitle } from './formatLessonTitle';
@@ -49,6 +50,9 @@ export function LessonPage(): JSX.Element {
         </li>
         <li>
           <SelectTranslationCard lessonId={lesson.id} />
+        </li>
+        <li>
+          <CompileWordAudioCard lessonId={lesson.id} />
         </li>
       </ul>
     </main>

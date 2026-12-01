@@ -1,0 +1,61 @@
+.compile-word-audio-exercise {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.compile-word-audio-exercise--with-picker {
+  padding-bottom: calc(10rem + env(safe-area-inset-bottom));
+}
+.compile-word-audio-exercise--with-footer {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+.compile-word-audio-exercise__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  padding-bottom: 4.5rem;
+}
+.compile-word-audio-exercise__translation {
+  margin: 0;
+  color: var(--color-success);
+  font-size: var(--font-size-7xl);
+  font-weight: 600;
+  text-align: center;
+}
+.compile-word-audio-exercise__input {
+  width: 100%;
+  max-width: 360px;
+  min-height: 56px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: inherit;
+  font-size: var(--font-size-3xl);
+  text-align: center;
+}
+.compile-word-audio-exercise__input:focus {
+  border-color: var(--color-primary);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.compile-word-audio-exercise__input--correct,
+.compile-word-audio-exercise__input--correct:focus {
+  border-color: var(--color-success);
+  outline-color: var(--color-success);
+  color: var(--color-success);
+}
+.compile-word-audio-exercise__input--wrong,
+.compile-word-audio-exercise__input--wrong:focus {
+  border-color: var(--color-danger);
+  outline-color: var(--color-danger);
+  color: var(--color-danger);
+}
+.compile-word-audio-exercise__note {
+  margin: 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}
