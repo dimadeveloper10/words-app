@@ -87,7 +87,7 @@ export function ExerciseHeader({
             goBack(event);
           }}
         >
-          Close
+          Finish
         </Link>
       </ConfirmDialog>
     </header>
