@@ -1,6 +1,10 @@
+import type { ExerciseType } from './word-answers.api';
+
 export interface PendingWordAnswer {
   id: string;
   wordId: string;
+  lessonId: string;
+  exerciseType: ExerciseType;
   startedAt: Date;
   answeredAt: Date;
   isCorrect: boolean;

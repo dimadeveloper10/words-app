@@ -2,7 +2,12 @@ import { api } from '../../lib/api';
 import { fetchAllPages } from '../../lib/fetchAllPages';
 import type { WordAnswerDto, SaveWordAnswersResult } from './word-answer.types';
 
-export const EXERCISE_TYPE = 'compile_word';
+export const EXERCISE_TYPES = {
+  compileWord: 'compile_word',
+  selectTranslation: 'select_translation',
+} as const;
+
+export type ExerciseType = (typeof EXERCISE_TYPES)[keyof typeof EXERCISE_TYPES];
 
 export function getAllWordAnswers(
   signal?: AbortSignal,

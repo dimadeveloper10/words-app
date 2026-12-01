@@ -1,15 +1,15 @@
-import {
-  type RefObject,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { speakWord, stopSpeaking } from '../words/speakWord';
 import type { Word } from '../words/words.types';
 import type { PendingWordAnswer } from '../word-answers/word-answer.types';
+import { EXERCISE_TYPES } from '../word-answers/word-answers.api';
+import {
+  createPendingAnswer,
+  pickRandom,
+  useAnswerTimer,
+  useAutoAdvance,
+} from './exerciseRound';
 
-const START_DELAY_MS = 2000;
 const NEXT_WORD_DELAY_MS = 1500;
 
 export type AnswerStatus = 'typing' | 'correct' | 'wrong';
@@ -51,48 +51,6 @@ function normalize(value: string): string {
   return value.trim().toLowerCase();
 }
 
-function pickRandom<T>(items: readonly T[]): T {
-  return items[Math.floor(Math.random() * items.length)];
-}
-
-function createPendingAnswer(
-  wordId: string,
-  startedAt: Date | null,
-  isCorrect: boolean,
-): PendingWordAnswer {
-  const answeredAt = new Date();
-  return {
-    id: crypto.randomUUID(),
-    wordId,
-    startedAt: startedAt ?? answeredAt,
-    answeredAt,
-    isCorrect,
-  };
-}
-
-function useAnswerTimer(step: number): RefObject<Date | null> {
-  const startedAt = useRef<Date | null>(null);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      startedAt.current ??= new Date();
-    }, START_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [step]);
-
-  return startedAt;
-}
-
-function useAutoAdvance(status: AnswerStatus, nextWord: () => void): void {
-  useEffect(() => {
-    if (status !== 'correct') {
-      return;
-    }
-    const timer = setTimeout(nextWord, NEXT_WORD_DELAY_MS);
-    return () => clearTimeout(timer);
-  }, [status, nextWord]);
-}
-
 function useAnswerInput(step: number, status: AnswerStatus): AnswerInput {
   const [answer, setAnswer] = useState('');
   const startedAt = useAnswerTimer(step);
@@ -129,7 +87,7 @@ function useRound(words: Word[]): Round {
     setStatus('typing');
   }, [words, reset]);
 
-  useAutoAdvance(status, nextWord);
+  useAutoAdvance(status === 'correct', nextWord, NEXT_WORD_DELAY_MS);
 
   function markAnswered(isCorrect: boolean): void {
     setStatus(isCorrect ? 'correct' : 'wrong');
@@ -138,7 +96,7 @@ function useRound(words: Word[]): Round {
   return { ...input, word, step, status, markAnswered, nextWord };
 }
 
-function useAnswerLog(round: Round): AnswerLog {
+function useAnswerLog(round: Round, lessonId: string): AnswerLog {
   const [answers, setAnswers] = useState<PendingWordAnswer[]>([]);
   const answeredStep = useRef<number | null>(null);
 
@@ -154,10 +112,14 @@ function useAnswerLog(round: Round): AnswerLog {
     answeredStep.current = step;
 
     const isCorrect = normalize(value) === normalize(word.word);
-    setAnswers((prev) => [
-      ...prev,
-      createPendingAnswer(word.id, round.getStartedAt(), isCorrect),
-    ]);
+    const pending = createPendingAnswer({
+      wordId: word.id,
+      lessonId,
+      exerciseType: EXERCISE_TYPES.compileWord,
+      startedAt: round.getStartedAt(),
+      isCorrect,
+    });
+    setAnswers((prev) => [...prev, pending]);
     round.markAnswered(isCorrect);
     if (isCorrect) {
       speakWord(word.word);
@@ -169,9 +131,10 @@ function useAnswerLog(round: Round): AnswerLog {
 
 export function useCompileWordExercise(
   words: Word[],
+  lessonId: string,
 ): CompileWordExerciseState {
   const round = useRound(words);
-  const log = useAnswerLog(round);
+  const log = useAnswerLog(round, lessonId);
 
   useEffect(() => stopSpeaking, []);
 

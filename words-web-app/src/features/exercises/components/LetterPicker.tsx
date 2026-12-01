@@ -1,4 +1,5 @@
 import { type JSX, useState } from 'react';
+import { shuffle } from '../exerciseRound';
 import './LetterPicker.css';
 
 interface Tile {
@@ -13,15 +14,6 @@ interface LetterPickerProps {
 }
 
 const MAX_SHUFFLE_ATTEMPTS = 5;
-
-function shuffle<T>(items: readonly T[]): T[] {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
 
 function createTiles(word: string): Tile[] {
   const tiles = [...word.trim().toLowerCase()].map((char, id) => ({

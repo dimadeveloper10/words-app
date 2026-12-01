@@ -4,17 +4,13 @@ import type {
   PendingWordAnswer,
   WordAnswerDto,
 } from '../word-answers/word-answer.types';
-import { EXERCISE_TYPE } from '../word-answers/word-answers.api';
 
-function toWordAnswerDto(
-  answer: PendingWordAnswer,
-  lessonId: string,
-): WordAnswerDto {
+function toWordAnswerDto(answer: PendingWordAnswer): WordAnswerDto {
   return {
     id: answer.id,
     wordId: answer.wordId,
-    lessonId,
-    exerciseType: EXERCISE_TYPE,
+    lessonId: answer.lessonId,
+    exerciseType: answer.exerciseType,
     isCorrect: answer.isCorrect,
     pointsAwarded: answer.isCorrect ? 1 : 0,
     startedAt: answer.startedAt.toISOString(),
@@ -24,14 +20,14 @@ function toWordAnswerDto(
 
 type SaveAnswers = (answers: PendingWordAnswer[]) => void;
 
-export function useSaveWordAnswers(lessonId: string): SaveAnswers {
+export function useSaveWordAnswers(): SaveAnswers {
   const enqueue = useAnswersStore((state) => state.enqueue);
 
   return function saveAnswers(answers) {
     if (answers.length === 0) {
       return;
     }
-    enqueue(answers.map((answer) => toWordAnswerDto(answer, lessonId)));
+    enqueue(answers.map(toWordAnswerDto));
     syncAnswers();
   };
 }

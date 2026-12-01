@@ -69,8 +69,8 @@ export function CompileWordExercise({
     changeAnswer,
     submitAnswer,
     playAgain,
-  } = useCompileWordExercise(words);
-  const saveAnswers = useSaveWordAnswers(lessonId);
+  } = useCompileWordExercise(words, lessonId);
+  const saveAnswers = useSaveWordAnswers();
   const { isLetters, toggleInputMode } = useInputMode();
   const inputRef = useRef<HTMLInputElement>(null);
   const [finishOpen, setFinishOpen] = useState(false);
