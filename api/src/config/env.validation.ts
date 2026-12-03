@@ -53,6 +53,10 @@ class EnvironmentVariables {
 
   @IsOptional()
   @IsNumberString()
+  TRUST_PROXY?: string;
+
+  @IsOptional()
+  @IsNumberString()
   THROTTLE_TTL?: string;
 
   @IsOptional()

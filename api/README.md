@@ -31,15 +31,16 @@ OpenAPI JSON at `/docs-json`. Sign in through `POST /auth/login`, then paste the
 
 ## Environment variables
 
-| Variable                                                      | Description                                                        |
-| ------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `NODE_ENV`, `PORT`                                            | runtime mode and HTTP port (default `3000`)                        |
-| `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME` | PostgreSQL connection                                              |
-| `JWT_SECRET`, `JWT_EXPIRES_IN`                                | signing secret and lifetime of access tokens                       |
-| `CORS_ORIGIN`                                                 | comma-separated allowed origins (admin panel and web app)          |
-| `THROTTLE_TTL`, `THROTTLE_LIMIT`                              | rate limit window (ms) and requests per window per client IP       |
-| `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD`                     | first superadmin created by `npm run seed`                         |
-| `LOG_LEVEL`                                                   | `fatal` · `error` · `warn` · `info` · `debug` · `trace` · `silent` |
+| Variable                                                      | Description                                                                                    |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `NODE_ENV`, `PORT`                                            | runtime mode and HTTP port (default `3000`)                                                    |
+| `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME` | PostgreSQL connection                                                                          |
+| `JWT_SECRET`, `JWT_EXPIRES_IN`                                | signing secret and lifetime of access tokens                                                   |
+| `CORS_ORIGIN`                                                 | comma-separated allowed origins (admin panel and web app)                                      |
+| `TRUST_PROXY`                                                 | number of reverse proxies in front of the app, so `req.ip` is the real client IP (default `0`) |
+| `THROTTLE_TTL`, `THROTTLE_LIMIT`                              | rate limit window (ms) and requests per window per client IP                                   |
+| `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD`                     | first superadmin created by `npm run seed`                                                     |
+| `LOG_LEVEL`                                                   | `fatal` · `error` · `warn` · `info` · `debug` · `trace` · `silent`                             |
 
 All variables are validated at startup in `src/config/env.validation.ts`. See
 `.env.example` for defaults. Never commit `.env`.
