@@ -108,5 +108,8 @@
     ],
     "*.md": "prettier --write",
     "!(package-lock).json": "prettier --write"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }
