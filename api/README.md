@@ -37,7 +37,6 @@ OpenAPI JSON at `/docs-json`. Sign in through `POST /auth/login`, then paste the
 | `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_NAME` | PostgreSQL connection                                              |
 | `JWT_SECRET`, `JWT_EXPIRES_IN`                                | signing secret and lifetime of access tokens                       |
 | `CORS_ORIGIN`                                                 | comma-separated allowed origins (admin panel and web app)          |
-| `REDIS_URL`                                                   | Redis used to cache dictionary transcription lookups               |
 | `THROTTLE_TTL`, `THROTTLE_LIMIT`                              | rate limit window (ms) and requests per window per client IP       |
 | `SUPERADMIN_EMAIL`, `SUPERADMIN_PASSWORD`                     | first superadmin created by `npm run seed`                         |
 | `LOG_LEVEL`                                                   | `fatal` · `error` · `warn` · `info` · `debug` · `trace` · `silent` |

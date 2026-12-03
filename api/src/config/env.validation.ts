@@ -52,10 +52,6 @@ class EnvironmentVariables {
   CORS_ORIGIN?: string;
 
   @IsOptional()
-  @IsString()
-  REDIS_URL?: string;
-
-  @IsOptional()
   @IsNumberString()
   THROTTLE_TTL?: string;
 

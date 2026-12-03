@@ -71,7 +71,7 @@ describe('DictionaryService.findTranscription', () => {
       'caching fails',
       () => {
         respond(200, [{ phonetic: '/rʌn/' }]);
-        cache.set.mockRejectedValue(new Error('redis down'));
+        cache.set.mockRejectedValue(new Error('cache down'));
       },
     ],
   ])('reports 503 when %s', async (_label, arrange) => {

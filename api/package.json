@@ -26,7 +26,6 @@
     "seed": "ts-node src/database/seeds/seed-superadmin.ts"
   },
   "dependencies": {
-    "@keyv/redis": "^5.1.0",
     "@nestjs/cache-manager": "^3.0.1",
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^4.0.4",
