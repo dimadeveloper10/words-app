@@ -24,6 +24,7 @@ import { DictionaryModule } from './modules/dictionary/dictionary.module';
 import { WordAnswersModule } from './modules/word-answers/word-answers.module';
 import { ExerciseTypesModule } from './modules/exercise-types/exercise-types.module';
 import { ImagesModule } from './modules/images/images.module';
+import { HealthModule } from './modules/health/health.module';
 
 @Module({
   imports: [
@@ -58,6 +59,7 @@ import { ImagesModule } from './modules/images/images.module';
     WordAnswersModule,
     ExerciseTypesModule,
     ImagesModule,
+    HealthModule,
   ],
   controllers: [AppController],
   providers: [

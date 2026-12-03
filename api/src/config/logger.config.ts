@@ -8,7 +8,7 @@ type RequestWithUser = IncomingMessage & {
   user?: { id: string };
 };
 
-const IGNORED_PATH_PREFIXES = ['/docs', '/static/'];
+const IGNORED_PATH_PREFIXES = ['/docs', '/static/', '/health'];
 
 function defaultLevel(nodeEnv: string): string {
   if (nodeEnv === 'test') {

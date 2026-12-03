@@ -44,6 +44,7 @@ async function bootstrap(): Promise<void> {
   );
 
   setupSwagger(app);
+  app.enableShutdownHooks();
 
   await app.listen(process.env.PORT ?? 3000);
 }
