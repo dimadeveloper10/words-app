@@ -46,21 +46,24 @@ All variables are validated at startup in `src/config/env.validation.ts`. See
 
 ## Commands
 
-| Command                                                                    | What it does                             |
-| -------------------------------------------------------------------------- | ---------------------------------------- |
-| `npm run start:dev`                                                        | start in watch mode                      |
-| `npm run build`                                                            | compile to `dist/`                       |
-| `npm run start:prod`                                                       | run the compiled build                   |
-| `npm run lint`                                                             | lint and auto-fix                        |
-| `npm run lint:check`                                                       | lint without changing files (used by CI) |
-| `npm test`                                                                 | unit tests (no database needed)          |
-| `npm run test:e2e`                                                         | end-to-end tests                         |
-| `npm run migration:run`                                                    | apply pending migrations                 |
-| `npm run migration:revert`                                                 | roll back the last applied migration     |
-| `npm run migration:generate -- src/database/migrations/<timestamp>-<Name>` | draft a migration from entity changes    |
-| `npm run seed`                                                             | create the first superadmin              |
+| Command                                                                    | What it does                                                          |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `npm run start:dev`                                                        | start in watch mode                                                   |
+| `npm run build`                                                            | compile to `dist/`                                                    |
+| `npm run start:prod`                                                       | run the compiled build                                                |
+| `npm run lint`                                                             | lint and auto-fix                                                     |
+| `npm run lint:check`                                                       | lint without changing files (used by CI)                              |
+| `npm test`                                                                 | unit tests (no database needed)                                       |
+| `npm run test:e2e`                                                         | end-to-end tests                                                      |
+| `npm run migration:run`                                                    | apply pending migrations                                              |
+| `npm run migration:run:prod`                                               | apply pending migrations from the compiled `dist/` build (production) |
+| `npm run migration:revert`                                                 | roll back the last applied migration                                  |
+| `npm run migration:generate -- src/database/migrations/<timestamp>-<Name>` | draft a migration from entity changes                                 |
+| `npm run seed`                                                             | create the first superadmin                                           |
 
 `migration:run` and `migration:revert` change the database in `.env`.
+`migration:run:prod` needs `npm run build` first and uses only runtime dependencies, so it
+works on a production host.
 
 ## API overview
 
