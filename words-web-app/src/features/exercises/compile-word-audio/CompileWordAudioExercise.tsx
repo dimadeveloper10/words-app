@@ -90,10 +90,7 @@ export function CompileWordAudioExercise({
   }
 
   return (
-    <main
-      className={pageClassName(showPicker, showFooter)}
-      aria-labelledby={TITLE_ID}
-    >
+    <main className={pageClassName(isLetters)} aria-labelledby={TITLE_ID}>
       <ExerciseHeader
         id={TITLE_ID}
         title={String(correctCount)}
@@ -112,18 +109,22 @@ export function CompileWordAudioExercise({
         className="compile-word-audio-exercise__body"
         onSubmit={handleSubmit}
       >
-        {status === 'correct' ? (
-          <p className="compile-word-audio-exercise__translation">
-            {formatTranslation(word)}
-          </p>
-        ) : (
-          <PlayWordButton onPlay={handlePlay} />
-        )}
-        {!canSpeak && (
-          <p className="compile-word-audio-exercise__note">
-            Speech is not supported in this browser.
-          </p>
-        )}
+        <div className="compile-word-audio-exercise__prompt">
+          <div className="compile-word-audio-exercise__prompt-slot">
+            {status === 'correct' ? (
+              <p className="compile-word-audio-exercise__translation">
+                {formatTranslation(word)}
+              </p>
+            ) : (
+              <PlayWordButton onPlay={handlePlay} />
+            )}
+          </div>
+          {!canSpeak && (
+            <p className="compile-word-audio-exercise__note">
+              Speech is not supported in this browser.
+            </p>
+          )}
+        </div>
         <input
           ref={inputRef}
           className={`compile-word-audio-exercise__input compile-word-audio-exercise__input--${status}`}
@@ -142,11 +143,14 @@ export function CompileWordAudioExercise({
           spellCheck={false}
           enterKeyHint="done"
         />
-        <CompileWordFeedback
-          status={status}
-          word={word.word}
-          answerId={ANSWER_ID}
-        />
+        <div className="compile-word-audio-exercise__feedback">
+          <CompileWordFeedback
+            status={status}
+            word={word.word}
+            answerId={ANSWER_ID}
+            showCorrect={false}
+          />
+        </div>
       </form>
       {showPicker && (
         <LetterPicker
@@ -168,13 +172,7 @@ export function CompileWordAudioExercise({
   );
 }
 
-function pageClassName(showPicker: boolean, showFooter: boolean): string {
-  return [
-    'page',
-    'compile-word-audio-exercise',
-    showPicker && 'compile-word-audio-exercise--with-picker',
-    showFooter && 'compile-word-audio-exercise--with-footer',
-  ]
-    .filter(Boolean)
-    .join(' ');
+function pageClassName(isLetters: boolean): string {
+  const reserve = isLetters ? 'with-picker' : 'with-footer';
+  return `page compile-word-audio-exercise compile-word-audio-exercise--${reserve}`;
 }

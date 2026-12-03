@@ -12,7 +12,7 @@ import {
 } from '../exerciseRound';
 
 const NEXT_WORD_DELAY_MS = 1500;
-const SPEAK_DELAY_MS = 1000;
+const SPEAK_DELAY_MS = 500;
 
 type AnswerInput = {
   answer: string;
